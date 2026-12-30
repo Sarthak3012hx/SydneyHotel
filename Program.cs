@@ -62,7 +62,7 @@ namespace SydneyHotel
                 Console.Write("Enter yes/no to indicate whether you want room service: ");
                 rd[i].roomService=Console.ReadLine();
 
-                rd[i].totalPrice = Price(rd[i].nights, rd[i].roomService);
+                rd[i].totalPrice = Math.Round(Price(rd[i].nights, rd[i].roomService), 2);
                 Console.WriteLine($"The total price from {rd[i].customerName} is ${rd[i].totalPrice}");
                 Console.WriteLine("\n--------------------------------------------------------------------");
 
