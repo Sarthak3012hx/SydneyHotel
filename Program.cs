@@ -51,15 +51,15 @@ namespace SydneyHotel
 
                 Console.Write("Enter the number of nights: ");
                 rd[i].nights=Convert.ToInt32(Console.ReadLine());
-                if (!(rd[i].nights > 0) && (rd[i].nights <= 20))
+                while (rd[i].nights < 1 || rd[i].nights > 20)
                 {
-                    Console.Write("Number of nights in between 1 to 20: ");
+                    Console.WriteLine("Number of nights must be between 1 and 20.");
 
                     Console.Write("Enter the number of nights: ");
                     rd[i].nights = Convert.ToInt32(Console.ReadLine());
                 }
 
-                Console.Write("Enter yes/no to indicate wheather you want ta room service: ");
+                Console.Write("Enter yes/no to indicate whether you want room service: ");
                 rd[i].roomService=Console.ReadLine();
 
                 rd[i].totalPrice = Price(rd[i].nights, rd[i].roomService);
@@ -82,7 +82,7 @@ namespace SydneyHotel
             Console.WriteLine("\n--------------------------------------------------------------------\n");
             Console.WriteLine($"The customer spending most is {maxrd.customerName} ${maxrd.totalPrice}");
             Console.WriteLine($"The customer spending least is {minrd.customerName} ${minrd.totalPrice}");
-            Console.WriteLine($"Press any ket to continue....");
+            Console.WriteLine($"Press any key to continue....");
             Console.ReadLine();
 
         }
